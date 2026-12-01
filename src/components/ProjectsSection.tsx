@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { LayoutGrid, LayoutTemplate, List } from 'lucide-react';
+import { GithubActivityLedger } from './GithubActivityLedger';
 import { ProjectDetailModal, ProjectSpecCard } from './ProjectSpecCard';
 import { RevealOnScroll } from './RevealOnScroll';
 import {
@@ -172,6 +173,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           })}
         </div>
       )}
+
+      {/* Interactive GitHub Activity Ledger at the bottom of Projects */}
+      <RevealOnScroll delayMs={100}>
+        <div className="pt-10 border-t border-slate-200 dark:border-white/15">
+          <GithubActivityLedger
+            badgeLabel="KONSISTENSI REPOSITORI"
+            title="Aktivitas Komit & Kontribusi Kode"
+            description="Rekam jejak komit dan eksperimen kode aktif di seluruh proyek personal, tugas perkuliahan UNTAR, dan repositori terbuka dalam 26 minggu terakhir."
+          />
+        </div>
+      </RevealOnScroll>
 
       {/* Project Detail Modal */}
       <ProjectDetailModal

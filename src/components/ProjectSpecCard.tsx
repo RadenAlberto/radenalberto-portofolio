@@ -7,10 +7,12 @@ import {
   ExternalLink,
   Github,
   Images,
+  Sparkles,
   Terminal,
   X,
 } from 'lucide-react';
 import { ProjectDiagram } from './ProjectDiagram';
+import { RalnfyArchitectureView } from './RalnfyArchitectureView';
 import { ProjectItem } from '../data/portfolio';
 
 export function getProjectImages(project: ProjectItem): string[] {
@@ -122,9 +124,16 @@ export const ProjectSpecCard: React.FC<ProjectSpecCardProps> = ({
           <div className="md:col-span-5 flex flex-col justify-between gap-4 h-full py-1">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
-                  {numericCode} · {project.role ?? 'KARYA UTAMA'}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
+                    {numericCode} · {project.role ?? 'KARYA UTAMA'}
+                  </span>
+                  {project.id === 'ralnfy-music' && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#06B6D4]/15 text-[#0891B2] dark:text-[#22D3EE] border border-[#06B6D4]/30">
+                      📐 ARSITEKTUR &amp; AI BLUEPRINT
+                    </span>
+                  )}
+                </div>
                 <span>
                   {project.category} · {project.year}
                 </span>
@@ -168,9 +177,16 @@ export const ProjectSpecCard: React.FC<ProjectSpecCardProps> = ({
           <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
-                  {numericCode} · {project.role ?? project.serial}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
+                    {numericCode} · {project.role ?? project.serial}
+                  </span>
+                  {project.id === 'ralnfy-music' && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#06B6D4]/15 text-[#0891B2] dark:text-[#22D3EE] border border-[#06B6D4]/30">
+                      📐 ARSITEKTUR
+                    </span>
+                  )}
+                </div>
                 <span>
                   {project.category} · {project.year}
                 </span>
@@ -240,7 +256,14 @@ export const ProjectSpecCard: React.FC<ProjectSpecCardProps> = ({
 
           <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400 pt-1">
             <span className="truncate">{project.role ?? project.serial}</span>
-            <span className="tabular-nums shrink-0">{project.year}</span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {project.id === 'ralnfy-music' && (
+                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-[#06B6D4]/15 text-[#0891B2] dark:text-[#22D3EE] border border-[#06B6D4]/30">
+                  ARSITEKTUR
+                </span>
+              )}
+              <span className="tabular-nums">{project.year}</span>
+            </div>
           </div>
 
           <h3 className="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-slate-100 leading-[1.08] group-hover:text-[#3B82F6] dark:group-hover:text-[#06B6D4] transition-colors">
@@ -295,11 +318,13 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   );
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+  const [viewMode, setViewMode] = useState<'gallery' | 'architecture'>('gallery');
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setActiveIndex(0);
     setDirection(0);
+    setViewMode('gallery');
     setFailedUrls({});
   }, [project]);
 
@@ -350,15 +375,46 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-xl border border-slate-300 dark:border-white/20 bg-white dark:bg-[#11131C] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Modal Header */}
+        {/* Top Modal Header with Architecture Mode Switcher */}
         <div className="sticky top-0 z-30 flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50/95 dark:bg-[#0D0F17]/95 backdrop-blur-sm">
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
-            <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
-              {project.serial}
-            </span>
-            <span>—</span>
-            <span>{project.category}</span>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
+                {project.serial}
+              </span>
+              <span>—</span>
+              <span className="hidden sm:inline">{project.category}</span>
+            </div>
+
+            {project.id === 'ralnfy-music' && (
+              <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-200/70 dark:bg-black/60 border border-slate-300 dark:border-white/10 font-mono text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('gallery')}
+                  className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                    viewMode === 'gallery'
+                      ? 'bg-[#3B82F6] text-white font-semibold'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  📸 Galeri Demo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('architecture')}
+                  className={`px-2.5 py-1 rounded transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'architecture'
+                      ? 'bg-[#06B6D4] text-slate-950 font-bold shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Sparkles className="w-3 h-3 text-amber-500 dark:text-amber-300" />
+                  <span>📐 Arsitektur Sistem</span>
+                </button>
+              </div>
+            )}
           </div>
+
           <button
             type="button"
             onClick={onClose}
@@ -370,191 +426,292 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           </button>
         </div>
 
-        {/* Direction-Aware Animated Horizontal Carousel Viewer */}
-        {activeSrc ? (
-          <div className="bg-slate-950 border-b border-slate-200 dark:border-white/10">
-            {/* Main Slide Stage with Side-by-Side Transition */}
-            <div className="relative w-full h-64 sm:h-84 md:h-[420px] flex items-center justify-center overflow-hidden bg-slate-950">
-              <AnimatePresence initial={false} custom={direction} mode="popLayout">
-                <motion.div
-                  key={activeSrc}
-                  custom={direction}
-                  variants={slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  drag={validImages.length > 1 ? 'x' : false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.2}
-                  onDragEnd={(_, { offset, velocity }) => {
-                    if (offset.x < -40 || velocity.x < -300) {
-                      paginate(1);
-                    } else if (offset.x > 40 || velocity.x > 300) {
-                      paginate(-1);
-                    }
-                  }}
-                  className="absolute inset-0 flex items-center justify-center p-2 sm:p-4 cursor-grab active:cursor-grabbing select-none"
-                >
-                  <img
-                    src={activeSrc}
-                    alt={`${project.title} — Slide ${safeIndex + 1}`}
-                    referrerPolicy="no-referrer"
-                    onError={() =>
-                      setFailedUrls((prev) => ({ ...prev, [activeSrc]: true }))
-                    }
-                    className="w-full h-full object-contain pointer-events-none rounded-md shadow-2xl"
-                  />
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Prev & Next Navigation Buttons */}
-              {validImages.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => paginate(-1)}
-                    aria-label="Slide sebelumnya"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs border border-white/10"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => paginate(1)}
-                    aria-label="Slide berikutnya"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs border border-white/10"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                  <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-md bg-black/75 text-white font-mono text-xs tabular-nums border border-white/10 backdrop-blur-xs">
-                    <span className="text-[#22D3EE] font-semibold">{safeIndex + 1}</span> / {validImages.length}
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* Stage Caption Bar: Highlights which product step is being showcased */}
-            {activeCaption && (
-              <div className="px-4 sm:px-6 py-3 bg-[#0B0E17] border-t border-white/10 flex items-start sm:items-center gap-3">
-                <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-[#06B6D4]/20 text-[#22D3EE] border border-[#06B6D4]/40 shrink-0">
-                  Slide {safeIndex + 1}/{validImages.length}
-                </span>
-                <p className="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">
-                  {activeCaption}
+        {/* Main Content: Either Architecture Technical Blueprint or Horizontal Carousel Gallery */}
+        {project.id === 'ralnfy-music' && viewMode === 'architecture' ? (
+          <div className="p-5 sm:p-7 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
+              <div>
+                <div className="font-mono text-xs text-[#06B6D4] font-semibold mb-1 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#22D3EE]" />
+                  <span>DOKUMEN SPESIFIKASI &amp; BLUEPRINT TEKNIS RESMI</span>
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+                  Ralnfy System Architecture &amp; Engineering Specs
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  Progressive Web App (PWA) • YouTube Music Catalog • Web Audio API Synthesizer • Google Gemini AI • Firebase Zero-Trust
                 </p>
               </div>
-            )}
+              <button
+                type="button"
+                onClick={() => setViewMode('gallery')}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 dark:border-white/20 text-xs font-mono text-slate-700 dark:text-slate-300 hover:border-[#3B82F6] dark:hover:border-[#06B6D4] transition-colors cursor-pointer bg-slate-100 dark:bg-white/5"
+              >
+                <span>Lihat Galeri UI (9 Slide)</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
 
-            {/* Thumbnail Navigation Strip with Step Badges */}
-            {validImages.length > 1 && (
-              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-slate-900/95 border-t border-white/10 overflow-x-auto">
-                {validImages.map((src, idx) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => jumpToIndex(idx)}
-                    aria-label={`Buka slide ${idx + 1}`}
-                    className={`relative w-16 sm:w-20 h-11 sm:h-12 rounded-md overflow-hidden border shrink-0 cursor-pointer transition-all ${
-                      idx === safeIndex
-                        ? 'border-[#06B6D4] ring-2 ring-[#06B6D4]/60 scale-105'
-                        : 'border-white/15 opacity-60 hover:opacity-100 hover:border-white/40'
-                    }`}
+            {/* The interactive Ralnfy Architecture deep-dive */}
+            <RalnfyArchitectureView />
+
+            {/* Quick Action Footer in Architecture Mode */}
+            <div className="pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors"
                   >
-                    <img
-                      src={src}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute bottom-0 right-0 px-1.5 py-0.2 bg-black/80 font-mono text-[9px] font-bold text-white tabular-nums rounded-tl">
-                      {idx + 1}
-                    </span>
-                  </button>
-                ))}
+                    <span>Buka Live App (ralnfy.ai.studio)</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 text-sm font-medium text-slate-800 dark:text-slate-100 hover:border-[#3B82F6] dark:hover:border-[#06B6D4] transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>Lihat Kode</span>
+                  </a>
+                )}
               </div>
-            )}
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('gallery')}
+                  className="px-4 py-2 rounded-lg border border-slate-300 dark:border-white/20 text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                >
+                  Lihat Slide Foto
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
           </div>
         ) : (
-          <ProjectDiagram type={project.diagramType ?? 'catatan'} />
+          /* Direction-Aware Animated Horizontal Carousel Viewer & Standard Modal Info */
+          <>
+            {activeSrc ? (
+              <div className="bg-slate-950 border-b border-slate-200 dark:border-white/10">
+                {/* Main Slide Stage with Side-by-Side Transition */}
+                <div className="relative w-full h-64 sm:h-84 md:h-[420px] flex items-center justify-center overflow-hidden bg-slate-950">
+                  <AnimatePresence initial={false} custom={direction} mode="popLayout">
+                    <motion.div
+                      key={activeSrc}
+                      custom={direction}
+                      variants={slideVariants}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      drag={validImages.length > 1 ? 'x' : false}
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.2}
+                      onDragEnd={(_, { offset, velocity }) => {
+                        if (offset.x < -40 || velocity.x < -300) {
+                          paginate(1);
+                        } else if (offset.x > 40 || velocity.x > 300) {
+                          paginate(-1);
+                        }
+                      }}
+                      className="absolute inset-0 flex items-center justify-center p-2 sm:p-4 cursor-grab active:cursor-grabbing select-none"
+                    >
+                      <img
+                        src={activeSrc}
+                        alt={`${project.title} — Slide ${safeIndex + 1}`}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedUrls((prev) => ({ ...prev, [activeSrc]: true }))
+                        }
+                        className="w-full h-full object-contain pointer-events-none rounded-md shadow-2xl"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Prev & Next Navigation Buttons */}
+                  {validImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => paginate(-1)}
+                        aria-label="Slide sebelumnya"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs border border-white/10"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => paginate(1)}
+                        aria-label="Slide berikutnya"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs border border-white/10"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                      <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-md bg-black/75 text-white font-mono text-xs tabular-nums border border-white/10 backdrop-blur-xs">
+                        <span className="text-[#22D3EE] font-semibold">{safeIndex + 1}</span> / {validImages.length}
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* Stage Caption Bar: Highlights which product step is being showcased */}
+                {activeCaption && (
+                  <div className="px-4 sm:px-6 py-3 bg-[#0B0E17] border-t border-white/10 flex items-start sm:items-center gap-3">
+                    <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-[#06B6D4]/20 text-[#22D3EE] border border-[#06B6D4]/40 shrink-0">
+                      Slide {safeIndex + 1}/{validImages.length}
+                    </span>
+                    <p className="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">
+                      {activeCaption}
+                    </p>
+                  </div>
+                )}
+
+                {/* Thumbnail Navigation Strip with Step Badges */}
+                {validImages.length > 1 && (
+                  <div className="flex items-center gap-2.5 px-4 py-2.5 bg-slate-900/95 border-t border-white/10 overflow-x-auto">
+                    {validImages.map((src, idx) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => jumpToIndex(idx)}
+                        aria-label={`Buka slide ${idx + 1}`}
+                        className={`relative w-16 sm:w-20 h-11 sm:h-12 rounded-md overflow-hidden border shrink-0 cursor-pointer transition-all ${
+                          idx === safeIndex
+                            ? 'border-[#06B6D4] ring-2 ring-[#06B6D4]/60 scale-105'
+                            : 'border-white/15 opacity-60 hover:opacity-100 hover:border-white/40'
+                        }`}
+                      >
+                        <img
+                          src={src}
+                          alt=""
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute bottom-0 right-0 px-1.5 py-0.2 bg-black/80 font-mono text-[9px] font-bold text-white tabular-nums rounded-tl">
+                          {idx + 1}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <ProjectDiagram type={project.diagramType ?? 'catatan'} />
+            )}
+
+            <div className="p-6 sm:p-8 space-y-5">
+              <div>
+                <div className="font-mono text-xs text-[#3B82F6] dark:text-[#06B6D4] mb-1.5">
+                  {project.category} · {project.year}
+                  {project.role ? ` · ${project.role}` : ''}
+                </div>
+                <h3
+                  id="project-modal-title"
+                  className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white leading-tight"
+                >
+                  {project.title}
+                </h3>
+              </div>
+
+              <div className="space-y-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="font-medium text-slate-800 dark:text-slate-100">
+                  {project.summary}
+                </p>
+                <p>{project.detail}</p>
+              </div>
+
+              {/* Architectural Callout Banner for Ralnfy */}
+              {project.id === 'ralnfy-music' && (
+                <div className="p-4 rounded-xl border border-[#06B6D4]/40 bg-gradient-to-r from-[#06B6D4]/10 via-[#3B82F6]/5 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 font-mono text-xs text-[#06B6D4] font-bold">
+                      <Sparkles className="w-4 h-4 text-[#22D3EE]" />
+                      <span>DOKUMEN KONSEP &amp; ARSITEKTUR LENGKAP TERSEDIA</span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
+                      Pelajari blueprint teknis Dual Audio Engine, Google Gemini AI Musical Guardrails, skema Firestore NoSQL real-time, serta Konsol Admin Telemetri hening.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('architecture')}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#06B6D4] hover:bg-[#0891B2] text-slate-950 font-mono text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer"
+                  >
+                    <span>Buka Dokumen Arsitektur</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              <div className="pt-4 border-t border-slate-200/80 dark:border-white/10">
+                <div className="font-mono text-xs text-slate-500 dark:text-slate-400 mb-2">
+                  Tech Stack &amp; Metode
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] font-mono text-xs text-slate-700 dark:text-slate-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors"
+                    >
+                      <span>Buka Live App</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 text-sm font-medium text-slate-800 dark:text-slate-100 hover:border-[#3B82F6] dark:hover:border-[#06B6D4] transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>Lihat Kode</span>
+                    </a>
+                  )}
+                  {!project.liveUrl && !project.repoUrl && (
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                      {project.role ?? 'Proyek akademik & kolaborasi tim'}
+                    </span>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
+          </>
         )}
-
-        <div className="p-6 sm:p-8 space-y-5">
-          <div>
-            <div className="font-mono text-xs text-[#3B82F6] dark:text-[#06B6D4] mb-1.5">
-              {project.category} · {project.year}
-              {project.role ? ` · ${project.role}` : ''}
-            </div>
-            <h3
-              id="project-modal-title"
-              className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white leading-tight"
-            >
-              {project.title}
-            </h3>
-          </div>
-
-          <div className="space-y-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
-            <p className="font-medium text-slate-800 dark:text-slate-100">
-              {project.summary}
-            </p>
-            <p>{project.detail}</p>
-          </div>
-
-          <div className="pt-4 border-t border-slate-200/80 dark:border-white/10">
-            <div className="font-mono text-xs text-slate-500 dark:text-slate-400 mb-2">
-              Tech Stack &amp; Metode
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] font-mono text-xs text-slate-700 dark:text-slate-200"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors"
-                >
-                  <span>Buka Live App</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              )}
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 text-sm font-medium text-slate-800 dark:text-slate-100 hover:border-[#3B82F6] dark:hover:border-[#06B6D4] transition-colors"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>Lihat Kode</span>
-                </a>
-              )}
-              {!project.liveUrl && !project.repoUrl && (
-                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {project.role ?? 'Proyek akademik & kolaborasi tim'}
-                </span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
-            >
-              Tutup
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
