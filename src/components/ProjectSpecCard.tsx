@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ProjectDiagram } from './ProjectDiagram';
 import { RalnfyArchitectureView } from './RalnfyArchitectureView';
+import { CatatanArchitectureView } from './CatatanArchitectureView';
 import { ProjectItem } from '../data/portfolio';
 
 export function getProjectImages(project: ProjectItem): string[] {
@@ -128,9 +129,9 @@ export const ProjectSpecCard: React.FC<ProjectSpecCardProps> = ({
                   <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
                     {numericCode} · {project.role ?? 'KARYA UTAMA'}
                   </span>
-                  {project.id === 'ralnfy-music' && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#06B6D4]/15 text-[#0891B2] dark:text-[#22D3EE] border border-[#06B6D4]/30">
-                      📐 ARSITEKTUR &amp; AI BLUEPRINT
+                  {(project.id === 'ralnfy-music' || project.id === 'catatan-app') && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] border border-[#10B981]/30">
+                      📐 ARSITEKTUR &amp; BLUEPRINT
                     </span>
                   )}
                 </div>
@@ -181,8 +182,8 @@ export const ProjectSpecCard: React.FC<ProjectSpecCardProps> = ({
                   <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
                     {numericCode} · {project.role ?? project.serial}
                   </span>
-                  {project.id === 'ralnfy-music' && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#06B6D4]/15 text-[#0891B2] dark:text-[#22D3EE] border border-[#06B6D4]/30">
+                  {(project.id === 'ralnfy-music' || project.id === 'catatan-app') && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] border border-[#10B981]/30">
                       📐 ARSITEKTUR
                     </span>
                   )}
@@ -257,8 +258,8 @@ export const ProjectSpecCard: React.FC<ProjectSpecCardProps> = ({
           <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400 pt-1">
             <span className="truncate">{project.role ?? project.serial}</span>
             <div className="flex items-center gap-1.5 shrink-0">
-              {project.id === 'ralnfy-music' && (
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-[#06B6D4]/15 text-[#0891B2] dark:text-[#22D3EE] border border-[#06B6D4]/30">
+              {(project.id === 'ralnfy-music' || project.id === 'catatan-app') && (
+                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] border border-[#10B981]/30">
                   ARSITEKTUR
                 </span>
               )}
@@ -386,7 +387,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               <span className="hidden sm:inline">{project.category}</span>
             </div>
 
-            {project.id === 'ralnfy-music' && (
+            {(project.id === 'ralnfy-music' || project.id === 'catatan-app') && (
               <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-200/70 dark:bg-black/60 border border-slate-300 dark:border-white/10 font-mono text-[11px]">
                 <button
                   type="button"
@@ -404,7 +405,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   onClick={() => setViewMode('architecture')}
                   className={`px-2.5 py-1 rounded transition-colors cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'architecture'
-                      ? 'bg-[#06B6D4] text-slate-950 font-bold shadow-xs'
+                      ? project.id === 'catatan-app'
+                        ? 'bg-[#10B981] text-slate-950 font-bold shadow-xs'
+                        : 'bg-[#06B6D4] text-slate-950 font-bold shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -427,19 +430,23 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         </div>
 
         {/* Main Content: Either Architecture Technical Blueprint or Horizontal Carousel Gallery */}
-        {project.id === 'ralnfy-music' && viewMode === 'architecture' ? (
+        {viewMode === 'architecture' && (project.id === 'ralnfy-music' || project.id === 'catatan-app') ? (
           <div className="p-5 sm:p-7 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
               <div>
-                <div className="font-mono text-xs text-[#06B6D4] font-semibold mb-1 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#22D3EE]" />
+                <div className="font-mono text-xs text-[#10B981] dark:text-[#34D399] font-semibold mb-1 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#34D399]" />
                   <span>DOKUMEN SPESIFIKASI &amp; BLUEPRINT TEKNIS RESMI</span>
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
-                  Ralnfy System Architecture &amp; Engineering Specs
+                  {project.id === 'catatan-app'
+                    ? 'Catatanku Studio: System Workflow & Architectural Blueprint'
+                    : 'Ralnfy System Architecture & Engineering Specs'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                  Progressive Web App (PWA) • YouTube Music Catalog • Web Audio API Synthesizer • Google Gemini AI • Firebase Zero-Trust
+                  {project.id === 'catatan-app'
+                    ? 'Full-Stack Offline-First • React 19 • Turso Cloud libSQL • Web Audio API Synthesizer • WebSocket Real-Time'
+                    : 'Progressive Web App (PWA) • YouTube Music Catalog • Web Audio API Synthesizer • Google Gemini AI • Firebase Zero-Trust'}
                 </p>
               </div>
               <button
@@ -452,8 +459,12 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               </button>
             </div>
 
-            {/* The interactive Ralnfy Architecture deep-dive */}
-            <RalnfyArchitectureView />
+            {/* The interactive Architecture deep-dive */}
+            {project.id === 'catatan-app' ? (
+              <CatatanArchitectureView />
+            ) : (
+              <RalnfyArchitectureView />
+            )}
 
             {/* Quick Action Footer in Architecture Mode */}
             <div className="pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
@@ -465,7 +476,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors"
                   >
-                    <span>Buka Live App (ralnfy.ai.studio)</span>
+                    <span>
+                      Buka Live App ({project.id === 'catatan-app' ? 'raln-catatanweb.onrender.com' : 'ralnfy.ai.studio'})
+                    </span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 )}
@@ -630,6 +643,29 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 </p>
                 <p>{project.detail}</p>
               </div>
+
+              {/* Architectural Callout Banner for CatatanApp */}
+              {project.id === 'catatan-app' && (
+                <div className="p-4 rounded-xl border border-[#10B981]/40 bg-gradient-to-r from-[#10B981]/10 via-[#3B82F6]/5 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 font-mono text-xs text-[#10B981] dark:text-[#34D399] font-bold">
+                      <Sparkles className="w-4 h-4 text-[#34D399]" />
+                      <span>BLUEPRINT ALUR KERJA &amp; ARSITEKTUR LENGKAP TERSEDIA</span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
+                      Pelajari arsitektur Local-First (0 ms latency), isolasi sandboxing mode guest, sinkronisasi Turso libSQL dengan 3-Way Diff, WebSocket Panic Revocation, serta mesin audio prosedural Web Audio API.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('architecture')}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-slate-950 font-mono text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer"
+                  >
+                    <span>Buka Dokumen Arsitektur</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
 
               {/* Architectural Callout Banner for Ralnfy */}
               {project.id === 'ralnfy-music' && (
