@@ -90,8 +90,17 @@ export const Footer: React.FC<FooterProps> = ({ onCopyEmail }) => {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-300/70 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-            <span>© 2026 Raden Alberto Lumintu Negoro</span>
+          <div className="pt-6 border-t border-slate-300/70 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2.5">
+              <span className="w-6 h-6 rounded-md border border-slate-300 dark:border-white/20 bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center ring-1 ring-[#3B82F6]/30 dark:ring-[#06B6D4]/30">
+                <img
+                  src={PROFILE.logoUrl}
+                  alt="Logo RALN"
+                  className="w-full h-full object-cover"
+                />
+              </span>
+              <span>© 2026 Raden Alberto Lumintu Negoro (RALN)</span>
+            </div>
             <span>JAKARTA BARAT · 6°10′S 106°47′E</span>
           </div>
         </div>

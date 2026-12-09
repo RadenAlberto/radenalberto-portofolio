@@ -302,7 +302,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       >
         {/* Search Input */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-white/10">
-          <Search className="w-4 h-4 text-[#3B82F6] dark:text-[#06B6D4] shrink-0" />
+          <span className="w-6 h-6 rounded border border-slate-300 dark:border-white/20 bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center ring-1 ring-[#3B82F6]/30 dark:ring-[#06B6D4]/30">
+            <img
+              src={PROFILE.logoUrl}
+              alt="Logo RALN"
+              className="w-full h-full object-cover"
+            />
+          </span>
           <input
             ref={inputRef}
             type="text"

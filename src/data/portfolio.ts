@@ -67,6 +67,9 @@ export const PROFILE = {
   /** File CV PDF Anda di folder: public/CV_Raden_Alberto_IT_Intern.pdf (kosongkan '' jika ingin menyembunyikan tombol Unduh CV) */
   cvUrl: '/CV_Raden_Alberto_IT_Intern.pdf',
   cvDownloadName: 'CV_Raden_Alberto_IT_Intern.pdf',
+  /** File logo brand website RALN */
+  logoUrl: '/logo-raln.jpeg',
+  brandMonogram: 'RALN',
   /** Taruh file foto profil di folder: public/foto-profil.jpeg (atau ubah path di bawah sesuai nama file) */
   photoUrl: '/foto-profil.jpeg',
   availability: 'Terbuka untuk Magang IT / MBKM • Mulai Januari 2027 (WFO / Hybrid selama 6 bulan)',

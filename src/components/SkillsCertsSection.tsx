@@ -59,9 +59,15 @@ export const SkillsCertsSection: React.FC = () => {
           <div className="lg:col-span-7">
             <div className="p-5 sm:p-7 rounded-xl border border-slate-300 dark:border-white/15 bg-white/95 dark:bg-[#11131C]/95 shadow-sm space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-4">
-                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#3B82F6] dark:text-[#06B6D4]">
-                  <Terminal className="w-4 h-4" />
-                  <span>STATUS &amp; KUALIFIKASI AKADEMIK</span>
+                <div className="flex items-center gap-2.5 font-mono text-xs font-bold text-[#3B82F6] dark:text-[#06B6D4]">
+                  <span className="w-5 h-5 rounded border border-slate-300 dark:border-white/20 bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center ring-1 ring-[#3B82F6]/30 dark:ring-[#06B6D4]/30">
+                    <img
+                      src={PROFILE.logoUrl}
+                      alt="Logo RALN"
+                      className="w-full h-full object-cover"
+                    />
+                  </span>
+                  <span>STATUS &amp; KUALIFIKASI AKADEMIK (RALN)</span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                   IPK {PROFILE.ipkCurrent} / {PROFILE.ipkMax}

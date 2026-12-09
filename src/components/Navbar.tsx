@@ -36,21 +36,27 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-white/10 bg-[#F8FAFC]/85 dark:bg-[#090A0F]/85 backdrop-blur-md transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-6">
-        {/* Left: Terminal icon + Name + Monospace Sub-label */}
+        {/* Left: RALN Logo + Name + Monospace Sub-label */}
         <button
           type="button"
           onClick={() => handleNavClick('beranda')}
           className="flex items-center gap-2.5 shrink-0 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-md cursor-pointer"
         >
-          <span className="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11131C] flex items-center justify-center text-[#3B82F6] dark:text-[#06B6D4] transition-colors">
-            <Terminal className="w-4 h-4" />
+          <span className="relative w-9 h-9 rounded-lg border border-slate-300 dark:border-white/20 bg-slate-950 overflow-hidden flex items-center justify-center ring-1 ring-[#3B82F6]/30 dark:ring-[#06B6D4]/40 group-hover:ring-[#3B82F6] dark:group-hover:ring-[#06B6D4] group-hover:scale-105 transition-all duration-300 shadow-sm shrink-0">
+            <img
+              src={PROFILE.logoUrl}
+              alt="Logo RALN"
+              className="w-full h-full object-cover"
+            />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+            <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap group-hover:text-[#3B82F6] dark:group-hover:text-[#06B6D4] transition-colors">
               {PROFILE.shortName}
             </span>
-            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
-              Portofolio / 2026
+            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap flex items-center gap-1.5">
+              <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">RALN</span>
+              <span>·</span>
+              <span>Portofolio 2026</span>
             </span>
           </span>
         </button>

@@ -63,9 +63,26 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ theme }) => {
 
                 {/* Hairline Metadata Rows */}
                 <dl className="divide-y divide-slate-200 dark:divide-white/10 border-y border-slate-200 dark:border-white/10">
+                  <div className="py-3 grid grid-cols-12 gap-2 items-center">
+                    <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                      Brand / Monogram
+                    </dt>
+                    <dd className="col-span-8 flex items-center gap-2 text-sm sm:text-[15px] font-medium text-slate-900 dark:text-slate-100">
+                      <span className="w-6 h-6 rounded border border-slate-300 dark:border-white/20 bg-slate-950 overflow-hidden shrink-0 flex items-center justify-center ring-1 ring-[#3B82F6]/30 dark:ring-[#06B6D4]/30">
+                        <img
+                          src={PROFILE.logoUrl}
+                          alt="Logo RALN"
+                          className="w-full h-full object-cover"
+                        />
+                      </span>
+                      <span className="font-mono text-xs font-bold text-[#3B82F6] dark:text-[#06B6D4]">RALN</span>
+                      <span className="text-slate-400 dark:text-slate-500">·</span>
+                      <span>Raden Alberto</span>
+                    </dd>
+                  </div>
                   <div className="py-3 grid grid-cols-12 gap-2 items-baseline">
                     <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                      Nama
+                      Nama Lengkap
                     </dt>
                     <dd className="col-span-8 text-sm sm:text-[15px] font-medium text-slate-900 dark:text-slate-100">
                       {PROFILE.fullName}
