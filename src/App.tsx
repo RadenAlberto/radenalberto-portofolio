@@ -18,6 +18,7 @@ const VALID_PAGES: PageId[] = [
   'tentang',
   'fokus',
   'proyek',
+  'keahlian',
   'sertifikat',
 ];
 
@@ -165,7 +166,9 @@ export default function App() {
                   onClearRequestedProject={() => setRequestedProjectId(null)}
                 />
               )}
-              {activePage === 'sertifikat' && <SkillsCertsSection />}
+              {(activePage === 'keahlian' || activePage === 'sertifikat') && (
+                <SkillsCertsSection />
+              )}
             </motion.div>
           </AnimatePresence>
         </main>

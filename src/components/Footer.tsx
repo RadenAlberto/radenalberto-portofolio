@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onCopyEmail }) => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2">
               <div className="font-mono text-xs uppercase tracking-widest text-[#3B82F6] dark:text-[#06B6D4]">
-                TERBUKA UNTUK MAGANG IT / MBKM · DES 2026 – JUN 2027
+                TERBUKA UNTUK MAGANG IT / MBKM · MULAI JANUARI 2027 (WFO / HYBRID 6 BULAN)
               </div>
               <h2 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-slate-100 leading-none">
                 Mari Berkolaborasi.

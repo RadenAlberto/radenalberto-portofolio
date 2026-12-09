@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
-  Award,
   Code2,
   Compass,
   Copy,
@@ -14,7 +13,6 @@ import {
   X,
 } from 'lucide-react';
 import {
-  CERTIFICATES,
   FOCUS_ITEMS,
   PROFILE,
   PROJECTS,
@@ -27,7 +25,7 @@ interface CommandItem {
   id: string;
   label: string;
   subtitle?: string;
-  category: 'Halaman' | 'Proyek' | 'Keahlian & Sertifikat' | 'Fokus' | 'Aksi Cepat';
+  category: 'Halaman' | 'Proyek' | 'Keahlian' | 'Fokus' | 'Aksi Cepat';
   keywords: string;
   hint?: string;
   icon: React.ReactNode;
@@ -105,14 +103,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         action: () => openPage('proyek'),
       },
       {
-        id: 'nav-sertifikat',
-        label: 'Keahlian, Sertifikat & Aktivitas Kode',
-        subtitle: 'Tech stack, Python Pro Algonova, Kurikulum UNTAR',
+        id: 'nav-keahlian',
+        label: 'Keahlian & Rekam Jejak Kode',
+        subtitle: 'Tech stack pemrograman, mobile, basis data, analitika data, dan GitHub ledger',
         category: 'Halaman',
-        keywords: 'sertifikat keahlian skill github activity',
-        hint: '#sertifikat',
+        keywords: 'keahlian skill tools stack github activity rekam jejak',
+        hint: '#keahlian',
         icon: <ArrowRight className="w-4 h-4 text-[#3B82F6] dark:text-[#06B6D4]" />,
-        action: () => openPage('sertifikat'),
+        action: () => openPage('keahlian'),
       },
     ];
 
@@ -143,24 +141,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
     const skillGroupCommands: CommandItem[] = SKILL_GROUPS.map((group) => ({
       id: `skill-${group.filename}`,
-      label: `Keahlian ${group.title}`,
+      label: `Keahlian: ${group.title}`,
       subtitle: group.items.join(' · '),
-      category: 'Keahlian & Sertifikat',
+      category: 'Keahlian',
       keywords: `${group.title} ${group.filename} ${group.items.join(' ')}`,
       hint: 'Stack',
       icon: <Code2 className="w-4 h-4 text-[#3B82F6] dark:text-[#06B6D4]" />,
-      action: () => openPage('sertifikat'),
-    }));
-
-    const certCommands: CommandItem[] = CERTIFICATES.map((cert) => ({
-      id: `cert-${cert.serial}`,
-      label: cert.title,
-      subtitle: `${cert.serial} · ${cert.period}`,
-      category: 'Keahlian & Sertifikat',
-      keywords: `${cert.serial} ${cert.title} ${cert.period} ${cert.description}`,
-      hint: cert.serial,
-      icon: <Award className="w-4 h-4 text-[#3B82F6] dark:text-[#06B6D4]" />,
-      action: () => openPage('sertifikat'),
+      action: () => openPage('keahlian'),
     }));
 
     const actionCommands: CommandItem[] = [
@@ -234,7 +221,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       ...pageCommands,
       ...projectCommands,
       ...skillGroupCommands,
-      ...certCommands,
       ...focusCommands,
       ...actionCommands,
     ];

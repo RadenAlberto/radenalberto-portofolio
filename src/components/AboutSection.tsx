@@ -96,7 +96,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ theme }) => {
                       Minat Peran
                     </dt>
                     <dd className="col-span-8 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Web/Mobile Developer, Data Analyst, System Analyst, QA / IT Support
+                      Web &amp; Mobile Dev, Data Analyst, Database Administrator, System Analyst
                     </dd>
                   </div>
                 </dl>

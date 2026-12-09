@@ -1,22 +1,14 @@
-import React, { useState } from 'react';
-import { Eye, FileDown, Github } from 'lucide-react';
-import { CertificatePreviewModal } from './CertificatePreviewModal';
+import React from 'react';
+import { CheckCircle2, FileDown, Github, GraduationCap, Mail, MapPin, Phone, Terminal } from 'lucide-react';
 import { GithubActivityLedger } from './GithubActivityLedger';
 import { RevealOnScroll } from './RevealOnScroll';
 import { downloadFileFromUrl } from '../utils/downloadFile';
-import {
-  CERTIFICATES,
-  CertificateItem,
-  PROFILE,
-  SKILL_GROUPS,
-} from '../data/portfolio';
+import { PROFILE, SKILL_GROUPS } from '../data/portfolio';
 
 export const SkillsCertsSection: React.FC = () => {
-  const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
-
   return (
-    <section id="sertifikat" className="py-8 sm:py-12 space-y-16">
-      {/* Top 2-Column Editorial Split: Headline + CV on Left, Perforated Credential Slips on Right */}
+    <section id="keahlian" className="py-8 sm:py-12 space-y-16">
+      {/* Top 2-Column Editorial Split: Headline + CV on Left, Academic & Technical Ledger on Right */}
       <RevealOnScroll>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column */}
@@ -24,16 +16,16 @@ export const SkillsCertsSection: React.FC = () => {
             <div className="flex items-center gap-3 font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
               <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">05</span>
               <span className="w-8 h-px bg-slate-300 dark:bg-white/20" aria-hidden="true" />
-              <span>KREDENSIAL &amp; KEAHLIAN</span>
+              <span>KOMPETENSI &amp; KEAHLIAN TEKNIS</span>
             </div>
 
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold uppercase tracking-tight text-slate-900 dark:text-slate-100 leading-[0.95]">
-              Sertifikat
-              <span className="block text-[#3B82F6] dark:text-[#06B6D4]">&amp; Keahlian</span>
+              Keahlian
+              <span className="block text-[#3B82F6] dark:text-[#06B6D4]">&amp; Rekam Jejak</span>
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Fondasi teknis dari perkuliahan Sistem Informasi di Universitas Tarumanagara, pelatihan Python intensif, serta eksperimen proyek web, mobile, dan data.
+              Fondasi teknis perkuliahan Sistem Informasi Universitas Tarumanagara, keahlian pengembangan aplikasi web &amp; seluler full-stack, administrasi basis data Oracle &amp; Turso DB, serta rekayasa data ETL/OLAP.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -45,7 +37,7 @@ export const SkillsCertsSection: React.FC = () => {
                     e.preventDefault();
                     void downloadFileFromUrl(PROFILE.cvUrl, PROFILE.cvDownloadName);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium shadow-sm transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <FileDown className="w-4 h-4" />
                   <span>Unduh CV (PDF)</span>
@@ -63,78 +55,61 @@ export const SkillsCertsSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Perforated Ticket-Style Credential Slips */}
-          <div className="lg:col-span-7 space-y-5">
-            {CERTIFICATES.map((cert, idx) => {
-              const badgeCode = cert.code ?? String(idx + 1).padStart(2, '0');
-              return (
-                <div
-                  key={cert.serial}
-                  className="relative flex flex-col sm:flex-row items-stretch rounded-lg border border-slate-300 dark:border-white/15 bg-white/95 dark:bg-[#11131C]/95 overflow-hidden shadow-sm transition-colors hover:border-[#3B82F6]/60 dark:hover:border-[#06B6D4]/60"
-                >
-                  {/* Left Square Monogram Stub */}
-                  <div className="sm:w-28 shrink-0 flex items-center justify-center p-5 bg-slate-50 dark:bg-[#0D0F17]">
-                    <div
-                      className={`w-14 h-14 rounded-lg border flex items-center justify-center font-display text-2xl font-extrabold tracking-tight ${
-                        idx % 2 === 0
-                          ? 'border-[#3B82F6]/40 bg-[#3B82F6]/10 text-[#2563EB] dark:text-[#60A5FA]'
-                          : 'border-[#06B6D4]/40 bg-[#06B6D4]/10 text-[#0891B2] dark:text-[#22D3EE]'
-                      }`}
-                    >
-                      {badgeCode}
+          {/* Right Column: Architectural Qualification & Student Ledger Card */}
+          <div className="lg:col-span-7">
+            <div className="p-5 sm:p-7 rounded-xl border border-slate-300 dark:border-white/15 bg-white/95 dark:bg-[#11131C]/95 shadow-sm space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-4">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#3B82F6] dark:text-[#06B6D4]">
+                  <Terminal className="w-4 h-4" />
+                  <span>STATUS &amp; KUALIFIKASI AKADEMIK</span>
+                </div>
+                <span className="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                  IPK {PROFILE.ipkCurrent} / {PROFILE.ipkMax}
+                </span>
+              </div>
+
+              <div className="space-y-3 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300">
+                <div className="flex items-start gap-3">
+                  <GraduationCap className="w-4 h-4 text-[#3B82F6] dark:text-[#06B6D4] shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-slate-900 dark:text-white">Universitas Tarumanagara (UNTAR)</strong>
+                    <div className="text-slate-500 dark:text-slate-400">
+                      S1 Sistem Informasi — Semester {PROFILE.semesterCurrent} (Sept 2024 – Sekarang)
                     </div>
-                  </div>
-
-                  {/* Vertical Perforation Divider with Ticket Cutouts */}
-                  <div
-                    aria-hidden="true"
-                    className="relative hidden sm:flex flex-col items-center justify-between w-px border-l border-dashed border-slate-300 dark:border-white/20"
-                  >
-                    <span className="w-3.5 h-3.5 -mt-2 -ml-[7px] rounded-full border border-slate-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#090A0F]" />
-                    <span className="w-3.5 h-3.5 -mb-2 -ml-[7px] rounded-full border border-slate-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#090A0F]" />
-                  </div>
-
-                  {/* Horizontal Perforation on Mobile */}
-                  <div
-                    aria-hidden="true"
-                    className="sm:hidden h-px w-full border-t border-dashed border-slate-300 dark:border-white/20"
-                  />
-
-                  {/* Right Credential Content */}
-                  <div className="flex-1 p-5 sm:p-6 space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                      <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
-                        {cert.serial}
-                      </span>
-                      <span className="text-slate-500 dark:text-slate-400">
-                        {cert.period}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
-                      {cert.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {cert.description}
-                    </p>
-
-                    {cert.fileUrl && (
-                      <div className="pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCert(cert)}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#3B82F6] dark:text-[#06B6D4] hover:underline cursor-pointer"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Lihat File Sertifikat</span>
-                        </button>
-                      </div>
-                    )}
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-slate-900 dark:text-white">Kesiapan Magang Industri:</strong>
+                    <div className="text-slate-500 dark:text-slate-400">
+                      {PROFILE.availability}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[11px]">
+                  <div className="p-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] flex items-center gap-2">
+                    <Mail className="w-3.5 h-3.5 text-[#3B82F6] dark:text-[#06B6D4] shrink-0" />
+                    <span className="truncate">{PROFILE.email}</span>
+                  </div>
+                  <div className="p-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] flex items-center gap-2">
+                    <Phone className="w-3.5 h-3.5 text-[#3B82F6] dark:text-[#06B6D4] shrink-0" />
+                    <span className="truncate">{PROFILE.phone}</span>
+                  </div>
+                  <div className="p-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] flex items-center gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-[#3B82F6] dark:text-[#06B6D4] shrink-0" />
+                    <span className="truncate">{PROFILE.location}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-lg bg-blue-50/70 dark:bg-[#0B101E] border border-blue-200/80 dark:border-blue-500/20 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <span className="font-semibold text-slate-900 dark:text-white">Mata Kuliah Unggulan:</span>{' '}
+                Administrasi Basis Data Oracle, Analisis &amp; Perancangan Sistem Informasi, Pemrograman Web &amp; Seluler, Analisis Big Data, Sistem Penunjang Keputusan, dan Lean Six Sigma.
+              </div>
+            </div>
           </div>
         </div>
       </RevealOnScroll>
@@ -142,9 +117,15 @@ export const SkillsCertsSection: React.FC = () => {
       {/* Clean Unboxed 4-Column Architectural Skill Ledger */}
       <RevealOnScroll delayMs={60}>
         <div className="space-y-6">
-          <div className="font-mono text-xs tracking-wider uppercase text-slate-500 dark:text-slate-400">
-            Inventaris Kompetensi Teknis
+          <div className="flex items-center justify-between">
+            <div className="font-mono text-xs tracking-wider uppercase text-slate-500 dark:text-slate-400">
+              Inventaris Kompetensi Teknis (Berdasarkan CV Terbaru)
+            </div>
+            <span className="font-mono text-[11px] text-[#3B82F6] dark:text-[#06B6D4]">
+              4 Pilar Utama
+            </span>
           </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {SKILL_GROUPS.map((group) => (
               <div
@@ -183,14 +164,10 @@ export const SkillsCertsSection: React.FC = () => {
           <GithubActivityLedger
             badgeLabel="REKAM JEJAK KODE"
             title="Aktivitas GitHub · 26 Minggu Terakhir"
-            description="Konsistensi penulisan kode aktif mencakup pengerjaan proyek web, latihan algoritma Python, dan eksplorasi teknologi baru."
+            description="Konsistensi penulisan kode aktif mencakup pengerjaan proyek web full-stack, aplikasi mobile Flutter, eksplorasi basis data Turso & Oracle, serta algoritma Python."
           />
         </div>
       </RevealOnScroll>
-      <CertificatePreviewModal
-        certificate={selectedCert}
-        onClose={() => setSelectedCert(null)}
-      />
     </section>
   );
 };

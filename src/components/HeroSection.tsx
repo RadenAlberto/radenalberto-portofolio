@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDownRight, Check, Copy, FileDown, Github, Linkedin, User } from 'lucide-react';
+import { ArrowDownRight, Check, Copy, FileDown, Github, Linkedin, ShieldCheck, User } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { downloadFileFromUrl } from '../utils/downloadFile';
 
@@ -18,6 +18,13 @@ export const HeroSection: React.FC<HeroViewProps> = ({
   onExploreProjects,
 }) => {
   const [photoFailed, setPhotoFailed] = useState(false);
+  const [shieldActive, setShieldActive] = useState(false);
+
+  const handlePhotoContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setShieldActive(true);
+    window.setTimeout(() => setShieldActive(false), 2400);
+  };
 
   return (
     <section
@@ -115,7 +122,7 @@ export const HeroSection: React.FC<HeroViewProps> = ({
             <span>UNTAR · Jakarta Barat</span>
             <span aria-hidden="true">·</span>
             <span className="text-[#3B82F6] dark:text-[#06B6D4]">
-              Terbuka Magang IT / MBKM (Des 2026 – Jun 2027)
+              Terbuka Magang IT / MBKM (Mulai Jan 2027 · 6 Bulan WFO/Hybrid)
             </span>
           </div>
         </div>
@@ -126,23 +133,56 @@ export const HeroSection: React.FC<HeroViewProps> = ({
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative w-[260px] sm:w-[310px] lg:w-[350px] aspect-square rounded-full border border-slate-300 dark:border-white/20 ring-1 ring-[#3B82F6]/25 dark:ring-[#06B6D4]/30 hover:ring-[#3B82F6]/55 dark:hover:ring-[#06B6D4]/60 ring-offset-4 ring-offset-[#F8FAFC] dark:ring-offset-[#090A0F] bg-gradient-to-b from-slate-100 via-white to-slate-200/70 dark:from-[#161A29] dark:via-[#11131C] dark:to-[#0B0D14] overflow-hidden shadow-sm hover:shadow-md transition-[box-shadow,border-color] duration-300 will-change-transform"
+            onContextMenu={handlePhotoContextMenu}
+            onDragStart={(e) => e.preventDefault()}
+            className="group relative w-[260px] sm:w-[310px] lg:w-[350px] aspect-square rounded-full border border-slate-300 dark:border-white/20 ring-1 ring-[#3B82F6]/25 dark:ring-[#06B6D4]/30 hover:ring-[#3B82F6]/55 dark:hover:ring-[#06B6D4]/60 ring-offset-4 ring-offset-[#F8FAFC] dark:ring-offset-[#090A0F] bg-gradient-to-b from-slate-100 via-white to-slate-200/70 dark:from-[#161A29] dark:via-[#11131C] dark:to-[#0B0D14] overflow-hidden shadow-sm hover:shadow-md transition-[box-shadow,border-color] duration-300 will-change-transform select-none"
           >
             {!photoFailed ? (
               <>
-                <div className="w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100 will-change-transform">
+                <div className="w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100 will-change-transform pointer-events-none select-none">
                   <img
                     src={PROFILE.photoUrl}
                     alt={`Foto profil ${PROFILE.fullName}`}
+                    draggable={false}
+                    onContextMenu={(e) => e.preventDefault()}
+                    onDragStart={(e) => e.preventDefault()}
                     referrerPolicy="no-referrer"
                     onError={() => setPhotoFailed(true)}
-                    className="w-full h-full object-cover object-[50%_70%] scale-[1.16] origin-center"
+                    className="w-full h-full object-cover object-[50%_70%] scale-[1.16] origin-center pointer-events-none select-none"
+                    style={
+                      {
+                        WebkitUserDrag: 'none',
+                        userSelect: 'none',
+                        WebkitTouchCallout: 'none',
+                      } as React.CSSProperties
+                    }
                   />
                 </div>
-                <span
+
+                {/* Transparent Security Glass Layer: Sits above the image to block drag & direct clicks */}
+                <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_24px_rgba(9,10,15,0.22)]"
+                  onContextMenu={handlePhotoContextMenu}
+                  onDragStart={(e) => e.preventDefault()}
+                  className="absolute inset-0 rounded-full shadow-[inset_0_0_24px_rgba(9,10,15,0.22)] z-10 cursor-default select-none"
+                  style={
+                    {
+                      WebkitUserDrag: 'none',
+                      userSelect: 'none',
+                      WebkitTouchCallout: 'none',
+                    } as React.CSSProperties
+                  }
                 />
+
+                {/* Subtle Security Feedback Indicator when right-clicked */}
+                {shieldActive && (
+                  <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-xs transition-opacity duration-200 pointer-events-none">
+                    <div className="px-3.5 py-1.5 rounded-full bg-slate-900/95 border border-white/20 text-white font-mono text-[11px] font-semibold flex items-center gap-1.5 shadow-2xl">
+                      <ShieldCheck className="w-4 h-4 text-[#06B6D4]" />
+                      <span>Dilindungi Hak Cipta</span>
+                    </div>
+                  </div>
+                )}
               </>
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center text-center px-6 space-y-3">

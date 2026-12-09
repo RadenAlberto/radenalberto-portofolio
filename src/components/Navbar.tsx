@@ -16,7 +16,7 @@ const NAV_LINKS: Array<{ page: PageId; label: string }> = [
   { page: 'tentang', label: 'Tentang' },
   { page: 'fokus', label: 'Fokus' },
   { page: 'proyek', label: 'Proyek' },
-  { page: 'sertifikat', label: 'Sertifikat' },
+  { page: 'keahlian', label: 'Keahlian' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -61,7 +61,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activePage === link.page;
+            const isActive =
+              activePage === link.page ||
+              (link.page === 'keahlian' && activePage === 'sertifikat');
             return (
               <button
                 key={link.page}
@@ -153,7 +155,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="lg:hidden border-t border-slate-200/80 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#090A0F] px-4 py-3 flex flex-wrap gap-2"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activePage === link.page;
+            const isActive =
+              activePage === link.page ||
+              (link.page === 'keahlian' && activePage === 'sertifikat');
             return (
               <button
                 key={link.page}

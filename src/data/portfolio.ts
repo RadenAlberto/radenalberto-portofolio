@@ -57,30 +57,34 @@ export interface CertificateItem {
 export const PROFILE = {
   shortName: 'Raden Alberto',
   fullName: 'Raden Alberto Lumintu Negoro',
-  email: 'lumintzbelajar@gmail.com',
+  email: 'raden.lumintu@gmail.com',
+  phone: '+62 896-4348-8262',
+  location: 'Jakarta, Indonesia',
   githubUrl: 'https://github.com/radenalberto',
+  portfolioUrl: 'https://radenalberto-portofolio.onrender.com',
   /** Isi link LinkedIn Anda di sini jika sudah siap ditampilkan (misal: 'https://linkedin.com/in/username') */
   linkedinUrl: '',
-  /** File CV PDF Anda di folder: public/cv-raden-alberto.pdf (kosongkan '' jika ingin menyembunyikan tombol Unduh CV) */
-  cvUrl: '/cv-raden-alberto.pdf',
-  cvDownloadName: 'CV Raden Alberto.pdf',
+  /** File CV PDF Anda di folder: public/CV_Raden_Alberto_IT_Intern.pdf (kosongkan '' jika ingin menyembunyikan tombol Unduh CV) */
+  cvUrl: '/CV_Raden_Alberto_IT_Intern.pdf',
+  cvDownloadName: 'CV_Raden_Alberto_IT_Intern.pdf',
   /** Taruh file foto profil di folder: public/foto-profil.jpeg (atau ubah path di bawah sesuai nama file) */
   photoUrl: '/foto-profil.jpeg',
-  availability: 'Terbuka untuk Magang IT / MBKM • Desember 2026 – Juni 2027 (WFO / Hybrid)',
+  availability: 'Terbuka untuk Magang IT / MBKM • Mulai Januari 2027 (WFO / Hybrid selama 6 bulan)',
   headlineSub:
-    'Mahasiswa S1 Sistem Informasi Semester 5 di Universitas Tarumanagara. Berfokus pada pengembangan aplikasi web, antarmuka mobile Flutter, dan pengolahan data menggunakan Python serta SQL.',
+    'Mahasiswa aktif Semester 5 Program Studi S1 Sistem Informasi di Universitas Tarumanagara (IPK 3.23) dengan fokus pada pengembangan aplikasi web dan seluler, administrasi basis data, serta analisis data.',
   metadata: [
     { label: 'Kampus', value: 'UNTAR · Jakarta Barat (6°10′S 106°47′E)' },
     { label: 'Program Studi', value: 'S1 Sistem Informasi — Semester 5' },
+    { label: 'IPK Kumulatif', value: '3.23 / 4.00' },
     {
       label: 'Minat Peran',
-      value: 'Web/Mobile Developer, Data Analyst, System Analyst, QA / IT Support',
+      value: 'Web & Mobile Dev, Data Analyst, Database Administrator, System Analyst',
     },
   ],
   aboutParagraphs: [
-    'Saya Alberto, mahasiswa Semester 5 S1 Sistem Informasi di Universitas Tarumanagara (UNTAR) yang sedang mempersiapkan diri untuk program magang IT / MBKM (Desember 2026 – Juni 2027).',
-    'Saya terbiasa mengerjakan proyek dari perancangan hingga implementasi: membangun web app full-stack dengan Next.js dan database cloud, menyusun UI aplikasi belanja mobile di Flutter, hingga mengolah data mentah menggunakan Python Pandas.',
-    'Dalam kerja tim, saya nyaman berbagi peran antara antarmuka dan backend, melacak error bersama lewat Git, serta merapikan dokumentasi sistem agar mudah dipahami anggota tim lain.',
+    'Saya Raden Alberto Lumintu Negoro, mahasiswa aktif Semester 5 Program Studi S1 Sistem Informasi di Universitas Tarumanagara dengan IPK 3.23. Saya berfokus pada pengembangan aplikasi web dan seluler, administrasi basis data, serta analisis data.',
+    'Berpengalaman membangun aplikasi modern berbasis React, Next.js, Firebase, dan Turso DB, serta mengolah dataset berskala besar menggunakan Python, SQL, dan konsep ETL/OLAP.',
+    'Siap berkontribusi penuh dalam program magang industri bidang teknologi informasi (WFO/Hybrid) selama 6 bulan mulai Januari 2027.',
   ],
   semesterCurrent: 5,
   semesterTotal: 8,
@@ -279,79 +283,63 @@ export const PROJECTS: ProjectItem[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    filename: 'web-mobile.stack',
-    title: 'Web & Mobile',
-    items: [
-      'Next.js',
-      'TypeScript',
-      'JavaScript',
-      'Tailwind CSS',
-      'Flutter',
-      'Dart',
-      'HTML5',
-      'CSS3',
-    ],
-  },
-  {
-    filename: 'data-db.stack',
-    title: 'Data & Basis Data',
+    filename: 'pemrograman-web.stack',
+    title: 'Pemrograman & Web',
     items: [
       'Python',
-      'Pandas',
-      'Oracle Database (SQL & Dasar DBA)',
-      'Turso DB (LibSQL)',
-      'ETL & OLAP',
+      'C++',
+      'JavaScript',
+      'TypeScript',
+      'React (React 19)',
+      'Next.js',
+      'Node.js (Express)',
+      'Tailwind CSS',
+      'HTML5 & CSS3',
     ],
   },
   {
-    filename: 'systems-eng.stack',
-    title: 'Sistem & Pemrograman',
+    filename: 'mobile-tools.stack',
+    title: 'Aplikasi Seluler & Perangkat',
     items: [
-      'C++ (OOP)',
-      'Perancangan Sistem (ERD)',
-      'Sistem Penunjang Keputusan',
-      'Lean Six Sigma',
+      'Flutter (Dart)',
+      'Android Studio',
+      'Git & GitHub',
+      'VS Code',
+      'REST API',
+      'PWA (Progressive Web App)',
+      'Cloud Render',
     ],
   },
   {
-    filename: 'tools-collab.stack',
-    title: 'Tools & Kolaborasi',
-    items: ['Git', 'GitHub', 'VS Code', 'Android Studio', 'Google Colab', 'Render'],
+    filename: 'basisdata-rekayasa.stack',
+    title: 'Basis Data & Rekayasa Data',
+    items: [
+      'Oracle Database (Administrasi & SQL)',
+      'Firebase Firestore',
+      'Turso DB (LibSQL)',
+      'Pemodelan Data & ERD',
+      'ETL & OLAP Data Warehouse',
+    ],
+  },
+  {
+    filename: 'analisis-bisnis.stack',
+    title: 'Analisis Data & Bisnis',
+    items: [
+      'Python (Pandas)',
+      'Google Colab',
+      'Visualisasi Data',
+      'Lean Six Sigma',
+      'Microsoft Office',
+      'Sistem Penunjang Keputusan',
+    ],
   },
 ];
 
-/*
-  CARA MENAMBAH SERTIFIKAT BARU:
-  1. Taruh file sertifikat (.jpg / .png / .pdf) di folder: public/sertifikat/
-  2. Copy-paste 1 blok { ... } di bawah ini, lalu ubah serial, code, title, period, description, dan fileUrl.
-     Contoh:
-     {
-       serial: 'NO. 003',
-       code: 'DA',
-       title: 'Nama Sertifikat Kamu — Penyelenggara',
-       period: 'Bulan Tahun',
-       description: 'Ringkasan singkat materi atau pencapaian sertifikat.',
-       fileUrl: '/sertifikat/nama-file-kamu.jpg',
-     },
-*/
-export const CERTIFICATES: CertificateItem[] = [
-  {
-    serial: 'NO. 001',
-    code: 'PY',
-    title: 'Python Pro (2nd Year) — Algonova by Algorithmics',
-    period: 'Desember 2024 – September 2025',
-    description:
-      'Pelatihan pemrograman Python lanjutan mencakup struktur data dan Object-Oriented Programming (OOP).',
-  },
-  {
-    serial: 'NO. 002',
-    code: 'SI',
-    title: 'Kurikulum Inti S1 Sistem Informasi — Universitas Tarumanagara',
-    period: 'Semester 1 – Semester 5 (Aktif)',
-    description:
-      'Analisis Big Data, Sistem Penunjang Keputusan, Manajemen Basis Data Oracle, Analisis & Perancangan Sistem Informasi, Rekayasa Perangkat Lunak, Lean Six Sigma.',
-  },
-];
+/**
+ * Bagian sertifikat disembunyikan sementara sesuai instruksi pengguna.
+ * Jika ingin diaktifkan kembali, tambahkan item sertifikat ke array di bawah ini.
+ */
+export const CERTIFICATES: CertificateItem[] = [];
 
 export interface ContributionDay {
   date: string;

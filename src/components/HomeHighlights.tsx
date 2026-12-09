@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Eye, FileDown } from 'lucide-react';
-import { CertificatePreviewModal } from './CertificatePreviewModal';
+import { ArrowRight, FileDown } from 'lucide-react';
 import { FocusArchitectureIllustration } from './FocusSection';
 import { HeroSection } from './HeroSection';
 import { ProjectDetailModal, ProjectSpecCard } from './ProjectSpecCard';
@@ -8,13 +7,12 @@ import { RevealOnScroll } from './RevealOnScroll';
 import { UntarBuilding3D } from './UntarBuilding3D';
 import { downloadFileFromUrl } from '../utils/downloadFile';
 import {
-  CERTIFICATES,
-  CertificateItem,
   FOCUS_ITEMS,
   PROFILE,
   PROJECT_SECTION_CONFIG,
   PROJECTS,
   ProjectItem,
+  SKILL_GROUPS,
   getContributionWeeks,
 } from '../data/portfolio';
 
@@ -23,6 +21,7 @@ export type PageId =
   | 'tentang'
   | 'fokus'
   | 'proyek'
+  | 'keahlian'
   | 'sertifikat';
 
 interface HomeHighlightsProps {
@@ -39,7 +38,6 @@ export const HomeHighlights: React.FC<HomeHighlightsProps> = ({
   theme = 'dark',
 }) => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
   const showcaseProjects = useMemo(() => {
     const prioritized = [
       ...PROJECTS.filter((p) => p.featured),
@@ -303,8 +301,8 @@ export const HomeHighlights: React.FC<HomeHighlightsProps> = ({
         </div>
       </section>
 
-      {/* 05 — Perforated Credential Slips & Activity Ledger Snapshot */}
-      <section aria-label="Ringkasan sertifikat, CV, dan aktivitas GitHub">
+      {/* 05 — Technical Competency & Activity Ledger Snapshot */}
+      <section aria-label="Ringkasan keahlian teknis, CV, dan aktivitas GitHub">
         <RevealOnScroll>
           <div className="pt-10 border-t border-slate-200 dark:border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Heading + CV */}
@@ -312,27 +310,27 @@ export const HomeHighlights: React.FC<HomeHighlightsProps> = ({
               <div className="flex items-center gap-3 font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
                 <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">05</span>
                 <span className="w-8 h-px bg-slate-300 dark:bg-white/20" aria-hidden="true" />
-                <span>KREDENSIAL &amp; AKTIVITAS</span>
+                <span>KOMPETENSI &amp; AKTIVITAS</span>
               </div>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-slate-100 leading-[0.95]">
-                Sertifikat &amp;
-                <span className="block text-[#3B82F6] dark:text-[#06B6D4]">Keahlian</span>
+                Keahlian &amp;
+                <span className="block text-[#3B82F6] dark:text-[#06B6D4]">Rekam Jejak</span>
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Pelatihan Python OOP, kurikulum inti Sistem Informasi UNTAR, serta{' '}
+                Pengembangan aplikasi web &amp; seluler modern, administrasi basis data Oracle &amp; Turso DB, rekayasa data ETL/OLAP, serta{' '}
                 <span className="font-mono font-semibold text-[#3B82F6] dark:text-[#06B6D4]">
                   {totalContribs}
                 </span>{' '}
-                kontribusi kode dalam 26 minggu terakhir.
+                kontribusi kode aktif dalam 26 minggu terakhir.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => onNavigate('sertifikat')}
+                  onClick={() => onNavigate('keahlian')}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Lihat Keahlian &amp; Grid GitHub</span>
+                  <span>Lihat Seluruh Keahlian &amp; Grid GitHub</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 {PROFILE.cvUrl && (
@@ -352,55 +350,32 @@ export const HomeHighlights: React.FC<HomeHighlightsProps> = ({
               </div>
             </div>
 
-            {/* Right Perforated Credential Slips */}
-            <div className="lg:col-span-7 space-y-4">
-              {CERTIFICATES.map((cert, idx) => (
+            {/* Right: Technical Competency Preview Cards */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {SKILL_GROUPS.map((group) => (
                 <div
-                  key={cert.serial}
-                  className="relative flex flex-col sm:flex-row items-stretch rounded-lg border border-slate-300 dark:border-white/15 bg-white/95 dark:bg-[#11131C]/95 overflow-hidden shadow-sm"
+                  key={group.filename}
+                  className="p-4 sm:p-5 rounded-lg border border-slate-300 dark:border-white/15 bg-white/95 dark:bg-[#11131C]/95 space-y-2 hover:border-[#3B82F6]/60 dark:hover:border-[#06B6D4]/60 transition-colors shadow-xs"
                 >
-                  <div className="sm:w-24 shrink-0 flex items-center justify-center p-4 bg-slate-50 dark:bg-[#0D0F17]">
-                    <div
-                      className={`w-12 h-12 rounded-lg border flex items-center justify-center font-display text-xl font-extrabold ${
-                        idx % 2 === 0
-                          ? 'border-[#3B82F6]/40 bg-[#3B82F6]/10 text-[#2563EB] dark:text-[#60A5FA]'
-                          : 'border-[#06B6D4]/40 bg-[#06B6D4]/10 text-[#0891B2] dark:text-[#22D3EE]'
-                      }`}
-                    >
-                      {cert.code ?? String(idx + 1).padStart(2, '0')}
-                    </div>
+                  <div className="flex items-center justify-between font-mono text-[11px] text-[#3B82F6] dark:text-[#06B6D4]">
+                    <span>{group.filename}</span>
                   </div>
-                  <div
-                    aria-hidden="true"
-                    className="hidden sm:flex flex-col justify-between w-px border-l border-dashed border-slate-300 dark:border-white/20"
-                  >
-                    <span className="w-3 h-3 -mt-1.5 -ml-[6px] rounded-full border border-slate-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#090A0F]" />
-                    <span className="w-3 h-3 -mb-1.5 -ml-[6px] rounded-full border border-slate-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#090A0F]" />
-                  </div>
-                  <div className="flex-1 p-5 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                      <span className="text-[#3B82F6] dark:text-[#06B6D4] font-semibold">
-                        {cert.serial}
+                  <h3 className="font-display text-base font-bold text-slate-900 dark:text-white uppercase tracking-tight">
+                    {group.title}
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {group.items.slice(0, 5).map((item) => (
+                      <span
+                        key={item}
+                        className="px-2 py-0.5 rounded text-[11px] font-mono border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300"
+                      >
+                        {item}
                       </span>
-                      <span className="text-slate-500 dark:text-slate-400">{cert.period}</span>
-                    </div>
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                      {cert.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {cert.description}
-                    </p>
-                    {cert.fileUrl && (
-                      <div className="pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCert(cert)}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#3B82F6] dark:text-[#06B6D4] hover:underline cursor-pointer"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Lihat File Sertifikat</span>
-                        </button>
-                      </div>
+                    ))}
+                    {group.items.length > 5 && (
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-slate-400">
+                        +{group.items.length - 5} lainnya
+                      </span>
                     )}
                   </div>
                 </div>
@@ -414,10 +389,6 @@ export const HomeHighlights: React.FC<HomeHighlightsProps> = ({
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-      />
-      <CertificatePreviewModal
-        certificate={selectedCert}
-        onClose={() => setSelectedCert(null)}
       />
     </div>
   );
