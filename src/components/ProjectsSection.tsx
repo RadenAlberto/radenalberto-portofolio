@@ -11,7 +11,10 @@ import {
   ProjectLayoutMode,
 } from '../data/portfolio';
 
-const CATEGORIES: ProjectCategory[] = ['Semua', 'Web & Mobile', 'Data & Sistem'];
+const AVAILABLE_CATEGORIES: ProjectCategory[] = [
+  'Semua',
+  ...Array.from(new Set(PROJECTS.map((p) => p.category))),
+];
 
 const LAYOUT_OPTIONS: Array<{
   id: ProjectLayoutMode;
@@ -83,7 +86,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               aria-label="Filter kategori proyek"
               className="inline-flex items-center gap-1 p-1 rounded-lg border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-[#11131C]/90"
             >
-              {CATEGORIES.map((category) => {
+              {AVAILABLE_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
                 return (
                   <button
@@ -134,7 +137,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       </RevealOnScroll>
 
       {/* Project Cards Container according to chosen layout */}
-      {layoutMode === 'list' ? (
+      {orderedProjects.length === 0 ? (
+        <div className="py-16 text-center border border-dashed border-slate-300 dark:border-white/15 rounded-xl bg-slate-50/50 dark:bg-white/[0.02]">
+          <p className="font-mono text-sm text-slate-500 dark:text-slate-400">
+            Belum ada proyek yang dipublikasikan pada kategori ini.
+          </p>
+        </div>
+      ) : layoutMode === 'list' ? (
         <div className="space-y-4">
           {orderedProjects.map((project) => {
             const originalIdx = PROJECTS.findIndex((p) => p.id === project.id);
@@ -155,7 +164,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           {orderedProjects.map((project, displayIdx) => {
             const originalIdx = PROJECTS.findIndex((p) => p.id === project.id);
             const isBentoLead =
-              layoutMode === 'bento' && displayIdx === 0 && orderedProjects.length > 1;
+              layoutMode === 'bento' && displayIdx === 0 && orderedProjects.length > 2;
             return (
               <RevealOnScroll
                 key={project.id}

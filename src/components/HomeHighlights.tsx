@@ -283,7 +283,7 @@ export const HomeHighlights: React.FC<HomeHighlightsProps> = ({
 
         <div
           className={`grid grid-cols-1 md:grid-cols-2 ${
-            showcaseProjects.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+            showcaseProjects.length <= 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
           } gap-6 items-stretch pt-2 pb-2`}
         >
           {showcaseProjects.map((project, idx) => {

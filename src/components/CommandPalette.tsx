@@ -95,9 +95,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-proyek',
         label: `Portofolio Proyek (${PROJECTS.length} Karya)`,
-        subtitle: 'CatatanApp, Ralnfy, UniqloPlus, Big Data, SPK AHP',
+        subtitle: PROJECTS.map((p) => p.title.split('—')[0].trim()).join(', '),
         category: 'Halaman',
-        keywords: 'proyek project portfolio karya web mobile data sistem',
+        keywords: 'proyek project portfolio karya web mobile',
         hint: '#proyek',
         icon: <ArrowRight className="w-4 h-4 text-[#3B82F6] dark:text-[#06B6D4]" />,
         action: () => openPage('proyek'),

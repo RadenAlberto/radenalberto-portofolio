@@ -138,7 +138,7 @@ export const PROJECT_SECTION_CONFIG: {
   homeShowcaseCount: number;
 } = {
   defaultLayout: 'bento',
-  homeShowcaseCount: 3,
+  homeShowcaseCount: 2,
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -238,9 +238,17 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     diagramType: 'music',
   },
+];
+
+/**
+ * ARSIP DRAF PROYEK (Disimpan sementara sampai aset tangkapan layar / foto tersedia).
+ * Untuk mempublikasikan kembali ke portofolio utama, pindahkan objek proyek ke array PROJECTS di atas
+ * dan tambahkan properti imageUrl & gallery yang sesuai.
+ */
+export const UNPUBLISHED_DRAFT_PROJECTS: ProjectItem[] = [
   {
     id: 'uniqlo-inspired-app',
-    serial: 'PROJECT 03',
+    serial: 'PROJECT DRAFT 01',
     title: 'UniqloPlus — Aplikasi Belanja Pakaian (Inspirasi Uniqlo)',
     category: 'Web & Mobile',
     year: '2026',
@@ -256,7 +264,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'big-data-analytics',
-    serial: 'PROJECT 04',
+    serial: 'PROJECT DRAFT 02',
     title: 'Pengolahan & Visualisasi Big Data (NYC Taxi & Data Gempa)',
     category: 'Data & Sistem',
     year: '2026',
@@ -270,7 +278,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'spk-ahp-pm',
-    serial: 'PROJECT 05',
+    serial: 'PROJECT DRAFT 03',
     title: 'Sistem Penunjang Keputusan (Profile Matching & AHP)',
     category: 'Data & Sistem',
     year: '2026',
