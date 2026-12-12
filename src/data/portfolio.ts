@@ -67,8 +67,8 @@ export const PROFILE = {
   /** File CV PDF Anda di folder: public/CV_Raden_Alberto_IT_Intern.pdf (kosongkan '' jika ingin menyembunyikan tombol Unduh CV) */
   cvUrl: '/CV_Raden_Alberto_IT_Intern.pdf',
   cvDownloadName: 'CV_Raden_Alberto_IT_Intern.pdf',
-  /** File logo brand website RALN */
-  logoUrl: '/logo-raln.jpeg',
+  /** File logo brand website RALN (monogram geometris SVG) */
+  logoUrl: '/logo-raln.svg',
   brandMonogram: 'RALN',
   /** Taruh file foto profil di folder: public/foto-profil.jpeg (atau ubah path di bawah sesuai nama file) */
   photoUrl: '/foto-profil.jpeg',

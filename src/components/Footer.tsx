@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { trackVisitorAction } from '../lib/analytics';
 import { downloadFileFromUrl } from '../utils/downloadFile';
 
 interface FooterProps {
@@ -66,6 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ onCopyEmail }) => {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackVisitorAction('click_github', { contactClicked: true })}
                 className="text-slate-700 dark:text-slate-200 hover:text-[#3B82F6] dark:hover:text-[#06B6D4] transition-colors"
               >
                 GITHUB
@@ -75,6 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ onCopyEmail }) => {
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackVisitorAction('click_linkedin', { contactClicked: true })}
                   className="text-slate-700 dark:text-slate-200 hover:text-[#3B82F6] dark:hover:text-[#06B6D4] transition-colors"
                 >
                   LINKEDIN

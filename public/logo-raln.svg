@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="raln-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D121F" />
+      <stop offset="100%" stop-color="#080A10" />
+    </linearGradient>
+    <linearGradient id="raln-cyan" x1="36" y1="36" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Dark Architectural Tile -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#raln-bg)" stroke="#1E293B" stroke-width="2" />
+
+  <!-- Subtle Quadrant Grid -->
+  <line x1="32" y1="12" x2="32" y2="52" stroke="#1E293B" stroke-width="1" />
+  <line x1="12" y1="32" x2="52" y2="32" stroke="#1E293B" stroke-width="1" />
+
+  <!-- Crisp Rectangle Corner Crosshairs (No Miter Spikes) -->
+  <rect x="8" y="8" width="7" height="2" fill="#3B82F6" />
+  <rect x="8" y="8" width="2" height="7" fill="#3B82F6" />
+  <rect x="49" y="54" width="7" height="2" fill="#06B6D4" />
+  <rect x="54" y="49" width="2" height="7" fill="#06B6D4" />
+
+  <!-- R (Top-Left Quadrant) -->
+  <path
+    d="M15.5 27.5V15.5H21.8C24.2 15.5 25.5 16.8 25.5 18.8C25.5 20.8 24.2 22.0 21.8 22.0H15.5M21.4 22.0L25.8 27.5"
+    stroke="#F8FAFC"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- A (Top-Right Quadrant) -->
+  <path
+    d="M37.5 27.5L42.5 15.5H43.5L48.5 27.5M39.3 23.6H46.7"
+    stroke="#F8FAFC"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- L (Bottom-Left Quadrant) -->
+  <path
+    d="M16.0 36.5V48.5H25.5"
+    stroke="#F8FAFC"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- N (Bottom-Right Quadrant — Signature Cyan-Blue Accent) -->
+  <path
+    d="M38.0 48.5V36.5L48.0 48.5V36.5"
+    stroke="url(#raln-cyan)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

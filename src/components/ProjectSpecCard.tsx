@@ -15,6 +15,7 @@ import { ProjectDiagram } from './ProjectDiagram';
 import { RalnfyArchitectureView } from './RalnfyArchitectureView';
 import { CatatanArchitectureView } from './CatatanArchitectureView';
 import { ProjectItem } from '../data/portfolio';
+import { trackVisitorAction } from '../lib/analytics';
 
 export function getProjectImages(project: ProjectItem): string[] {
   const raw = [project.imageUrl, ...(project.gallery ?? [])].filter(
@@ -327,6 +328,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
     setDirection(0);
     setViewMode('gallery');
     setFailedUrls({});
+    if (project) {
+      trackVisitorAction(`open_project:${project.id}`, { projectId: project.id });
+    }
   }, [project]);
 
   const validImages = images.filter((src) => !failedUrls[src]);
@@ -658,7 +662,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setViewMode('architecture')}
+                    onClick={() => {
+                      setViewMode('architecture');
+                      trackVisitorAction(`open_arch:${project.id}`, { projectId: project.id });
+                    }}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-slate-950 font-mono text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer"
                   >
                     <span>Buka Dokumen Arsitektur</span>
@@ -681,7 +688,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setViewMode('architecture')}
+                    onClick={() => {
+                      setViewMode('architecture');
+                      trackVisitorAction(`open_arch:${project.id}`, { projectId: project.id });
+                    }}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#06B6D4] hover:bg-[#0891B2] text-slate-950 font-mono text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer"
                   >
                     <span>Buka Dokumen Arsitektur</span>
@@ -713,6 +723,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackVisitorAction(`live_demo:${project.id}`, { projectId: project.id })}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors"
                     >
                       <span>Buka Live App</span>

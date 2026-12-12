@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "VisitorSession": {
+      "title": "VisitorSession",
+      "description": "Recorded visitor session on the portfolio website including entry source, device details, approximate location, pages visited, and engagement actions.",
+      "type": "object",
+      "properties": {
+        "sessionKey": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 64,
+          "description": "Random client session secret used solely to authorize updates to the visitor's own active session document."
+        },
+        "visitorId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Anonymous persistent browser visitor identifier."
+        },
+        "visitCount": {
+          "type": "number",
+          "description": "Cumulative visit number recorded for this visitorId."
+        },
+        "isReturning": {
+          "type": "boolean",
+          "description": "True if this browser has visited the portfolio in a prior session."
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Normalized traffic source (e.g. linkedin, github, direct, or ?ref= campaign tag)."
+        },
+        "referrer": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Document referrer domain or direct label."
+        },
+        "entryPath": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Initial pathname and hash entered by the visitor."
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["desktop", "mobile", "tablet"],
+          "maxLength": 16,
+          "description": "Device category inferred from user agent and viewport."
+        },
+        "os": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "Operating system name."
+        },
+        "browser": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "Browser family name."
+        },
+        "screenSize": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Viewport/screen dimensions (WxH)."
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Browser navigator language."
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Visitor IANA timezone."
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Approximate city from public geo lookup."
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Approximate country from public geo lookup."
+        },
+        "isp": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Approximate network ISP or organization."
+        },
+        "pagesVisited": {
+          "type": "array",
+          "description": "Ordered list of portfolio pages opened during this session (max 15)."
+        },
+        "projectsViewed": {
+          "type": "array",
+          "description": "Project IDs opened in detail modal during this session (max 15)."
+        },
+        "actions": {
+          "type": "array",
+          "description": "Ordered log of key user actions such as download_cv, copy_email, click_github (max 30)."
+        },
+        "cvDownloaded": {
+          "type": "boolean",
+          "description": "Whether the visitor downloaded the CV PDF."
+        },
+        "contactClicked": {
+          "type": "boolean",
+          "description": "Whether the visitor copied email or opened GitHub/LinkedIn."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Active engagement duration in seconds (0..86400)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session started."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest tracked activity."
+        }
+      },
+      "required": [
+        "sessionKey",
+        "visitorId",
+        "visitCount",
+        "isReturning",
+        "source",
+        "referrer",
+        "entryPath",
+        "deviceType",
+        "os",
+        "browser",
+        "screenSize",
+        "language",
+        "timezone",
+        "city",
+        "country",
+        "isp",
+        "pagesVisited",
+        "projectsViewed",
+        "actions",
+        "cvDownloaded",
+        "contactClicked",
+        "durationSec",
+        "createdAt",
+        "lastActiveAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin UID document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/visitorSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/VisitorSession" },
+      "description": "Anonymous visitor telemetry sessions. Public visitors may create and update only their own session via matching sessionKey; only verified portfolio admins can read or delete records."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Optional UID-based admin registry."
+    }
+  }
+}

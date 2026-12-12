@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 8 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'lumintzbelajar@gmail.com'
+          || request.auth.token.email == 'raden.lumintu@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    // Strict Validation Blueprint for VisitorSession
+    function isValidVisitorSession(data) {
+      return data.keys().hasAll([
+          'sessionKey', 'visitorId', 'visitCount', 'isReturning',
+          'source', 'referrer', 'entryPath', 'deviceType', 'os',
+          'browser', 'screenSize', 'language', 'timezone',
+          'city', 'country', 'isp', 'pagesVisited', 'projectsViewed',
+          'actions', 'cvDownloaded', 'contactClicked', 'durationSec',
+          'createdAt', 'lastActiveAt'
+        ])
+        && data.keys().hasOnly([
+          'sessionKey', 'visitorId', 'visitCount', 'isReturning',
+          'source', 'referrer', 'entryPath', 'deviceType', 'os',
+          'browser', 'screenSize', 'language', 'timezone',
+          'city', 'country', 'isp', 'pagesVisited', 'projectsViewed',
+          'actions', 'cvDownloaded', 'contactClicked', 'durationSec',
+          'createdAt', 'lastActiveAt'
+        ])
+        && data.sessionKey is string && data.sessionKey.size() >= 12 && data.sessionKey.size() <= 64
+        && data.visitorId is string && data.visitorId.size() >= 8 && data.visitorId.size() <= 64 && data.visitorId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.visitCount is int && data.visitCount >= 1 && data.visitCount <= 100000
+        && data.isReturning is bool
+        && data.source is string && data.source.size() >= 1 && data.source.size() <= 80
+        && data.referrer is string && data.referrer.size() <= 256
+        && data.entryPath is string && data.entryPath.size() <= 160
+        && data.deviceType in ['desktop', 'mobile', 'tablet']
+        && data.os is string && data.os.size() <= 48
+        && data.browser is string && data.browser.size() <= 48
+        && data.screenSize is string && data.screenSize.size() <= 32
+        && data.language is string && data.language.size() <= 32
+        && data.timezone is string && data.timezone.size() <= 64
+        && data.city is string && data.city.size() <= 80
+        && data.country is string && data.country.size() <= 64
+        && data.isp is string && data.isp.size() <= 100
+        && data.pagesVisited is list && data.pagesVisited.size() >= 1 && data.pagesVisited.size() <= 15
+        && data.pagesVisited[0] is string && data.pagesVisited[0].size() <= 40
+        && data.projectsViewed is list && data.projectsViewed.size() <= 15
+        && (data.projectsViewed.size() == 0 || (data.projectsViewed[0] is string && data.projectsViewed[0].size() <= 64))
+        && data.actions is list && data.actions.size() >= 1 && data.actions.size() <= 30
+        && data.actions[0] is string && data.actions[0].size() <= 64
+        && data.cvDownloaded is bool
+        && data.contactClicked is bool
+        && data.durationSec is int && data.durationSec >= 0 && data.durationSec <= 86400
+        && data.createdAt is timestamp
+        && data.lastActiveAt is timestamp;
+    }
+
+    // Connection probe document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Admin whitelist (read own record only; never client-writable)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Visitor telemetry sessions
+    match /visitorSessions/{sessionId} {
+      allow get: if isAdmin() && isValidId(sessionId);
+      allow list: if isAdmin();
+      allow delete: if isAdmin() && isValidId(sessionId);
+
+      allow create: if isValidId(sessionId)
+        && isValidVisitorSession(incoming())
+        && incoming().createdAt == request.time
+        && incoming().lastActiveAt == request.time;
+
+      allow update: if isValidId(sessionId)
+        && isValidVisitorSession(incoming())
+        && incoming().sessionKey == existing().sessionKey
+        && incoming().visitorId == existing().visitorId
+        && incoming().visitCount == existing().visitCount
+        && incoming().isReturning == existing().isReturning
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastActiveAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'lastActiveAt',
+          'durationSec',
+          'pagesVisited',
+          'projectsViewed',
+          'actions',
+          'cvDownloaded',
+          'contactClicked',
+          'city',
+          'country',
+          'isp'
+        ]);
+    }
+  }
+}

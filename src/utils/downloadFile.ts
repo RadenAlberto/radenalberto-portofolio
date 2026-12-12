@@ -1,3 +1,5 @@
+import { trackVisitorAction } from '../lib/analytics';
+
 export async function downloadFileFromUrl(
   url: string,
   filename: string
@@ -35,6 +37,10 @@ export async function downloadFileFromUrl(
     window.setTimeout(() => {
       URL.revokeObjectURL(blobUrl);
     }, 10000);
+
+    if (isPdfTarget) {
+      trackVisitorAction('download_cv', { cvDownloaded: true });
+    }
 
     return true;
   } catch {

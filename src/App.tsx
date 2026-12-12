@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
+import { AdminDashboard } from './components/AdminDashboard';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { CommandPalette } from './components/CommandPalette';
 import { FocusSection } from './components/FocusSection';
@@ -12,6 +13,12 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { SkillsCertsSection } from './components/SkillsCertsSection';
 import { PROFILE } from './data/portfolio';
+import {
+  initVisitorTracking,
+  isAdminUrl,
+  trackPageView,
+  trackVisitorAction,
+} from './lib/analytics';
 
 const VALID_PAGES: PageId[] = [
   'beranda',
@@ -29,6 +36,7 @@ function getInitialPage(): PageId {
 
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(isAdminUrl);
   const [activePage, setActivePage] = useState<PageId>(getInitialPage);
   const [requestedProjectId, setRequestedProjectId] = useState<string | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
@@ -45,21 +53,45 @@ export default function App() {
     }
   }, [theme]);
 
-  // Sync hash navigation for browser back/forward support
+  // Initialize anonymous visitor tracking on public pages
   useEffect(() => {
-    const onHashChange = () => {
+    if (!isAdminRoute) {
+      void initVisitorTracking(activePage);
+    }
+  }, [isAdminRoute]);
+
+  // Sync hash & /admin route navigation for browser back/forward support
+  useEffect(() => {
+    const syncRoute = () => {
+      if (isAdminUrl()) {
+        setIsAdminRoute(true);
+        return;
+      }
+      setIsAdminRoute(false);
       const hash = window.location.hash.replace('#', '') as PageId;
       if (VALID_PAGES.includes(hash)) {
         setActivePage(hash);
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
+  }, []);
+
+  const handleExitAdmin = useCallback(() => {
+    setIsAdminRoute(false);
+    setActivePage('beranda');
+    window.history.pushState(null, '', '/');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const handleNavigate = useCallback((page: PageId) => {
     setActivePage(page);
+    trackPageView(page);
     if (window.location.hash !== `#${page}`) {
       window.history.pushState(null, '', `#${page}`);
     }
@@ -76,6 +108,7 @@ export default function App() {
 
   // Global Ctrl+K / Cmd+K shortcut for Command Palette
   useEffect(() => {
+    if (isAdminRoute) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -84,7 +117,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isAdminRoute]);
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -100,11 +133,24 @@ export default function App() {
       document.body.removeChild(textarea);
     }
 
+    trackVisitorAction('copy_email', { contactClicked: true });
     setCopied(true);
     setToastMessage('Email berhasil disalin!');
     window.setTimeout(() => setCopied(false), 2200);
     window.setTimeout(() => setToastMessage(null), 2800);
   }, []);
+
+  if (isAdminRoute) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <AdminDashboard
+          theme={theme}
+          onToggleTheme={setTheme}
+          onExitAdmin={handleExitAdmin}
+        />
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">

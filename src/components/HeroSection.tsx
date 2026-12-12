@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDownRight, Check, Copy, FileDown, Github, Linkedin, ShieldCheck, User } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { trackVisitorAction } from '../lib/analytics';
 import { downloadFileFromUrl } from '../utils/downloadFile';
 
 export interface HeroViewProps {
@@ -99,6 +100,7 @@ export const HeroSection: React.FC<HeroViewProps> = ({
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackVisitorAction('click_github', { contactClicked: true })}
               aria-label="Profil GitHub Raden Alberto"
               className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 dark:border-white/20 bg-white/85 dark:bg-[#0D0F17]/90 hover:border-[#3B82F6] dark:hover:border-[#06B6D4] text-slate-700 dark:text-slate-200 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
             >
@@ -110,6 +112,7 @@ export const HeroSection: React.FC<HeroViewProps> = ({
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackVisitorAction('click_linkedin', { contactClicked: true })}
                 aria-label="Profil LinkedIn Raden Alberto"
                 className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 dark:border-white/20 bg-white/85 dark:bg-[#0D0F17]/90 hover:border-[#3B82F6] dark:hover:border-[#06B6D4] text-slate-700 dark:text-slate-200 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
               >
